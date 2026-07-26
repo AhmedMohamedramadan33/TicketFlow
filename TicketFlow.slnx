@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="TicketFlow.API/TicketFlow.API.csproj" />
+    <Project Path="TicketFlow.BLL/TicketFlow.BLL.csproj" />
+    <Project Path="TicketFlow.Common/TicketFlow.Common.csproj" />
+    <Project Path="TicketFlow.DAL/TicketFlow.DAL.csproj" />
+  </Folder>
+</Solution>

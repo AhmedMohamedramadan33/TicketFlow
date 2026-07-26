@@ -1,0 +1,21 @@
+@TicketFlow.API_HostAddress = http://localhost:5226
+
+GET {{TicketFlow.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+POST {{TicketFlow.API_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Anas Test",
+  "email": "anas@test.com",
+  "password": "P@ssw0rd123"
+}
+###
+POST {{TicketFlow.API_HostAddress}}/api/auth/login
+Content-Type: application/json
+{
+  "email": "anas@test.com",
+  "password": "P@ssw0rd123"
+}
