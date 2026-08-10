@@ -6,6 +6,8 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using TicketFlow.DAL.Entities;
+using TicketFlow.DAL.Repositories.Implementation;
+using TicketFlow.DAL.Repositories.Interfaces;
 
 namespace TicketFlow.DAL
 {
@@ -23,6 +25,7 @@ namespace TicketFlow.DAL
             })
         .AddRoles<IdentityRole>()
         .AddEntityFrameworkStores<AppDbContext>();
+         services.AddScoped<IUnitOfWork, UnitOfWork>();
             return services;
         }
     }

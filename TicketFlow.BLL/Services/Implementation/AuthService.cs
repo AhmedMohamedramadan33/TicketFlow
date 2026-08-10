@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -9,6 +10,7 @@ using System.Text;
 using TicketFlow.BLL.Services.Interfaces;
 using TicketFlow.BLL.Settings;
 using TicketFlow.Common.Dtos.Auth;
+using TicketFlow.Common.ResultDto;
 using TicketFlow.DAL.Entities;
 
 namespace TicketFlow.BLL.Services.Implementation
@@ -89,3 +91,4 @@ namespace TicketFlow.BLL.Services.Implementation
         }
     }
     }
+ 

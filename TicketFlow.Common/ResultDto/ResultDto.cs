@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace TicketFlow.Common.Dtos.Auth
+namespace TicketFlow.Common.ResultDto
 {
     public class ResultDto
     {

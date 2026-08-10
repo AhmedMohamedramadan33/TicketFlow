@@ -1,10 +1,20 @@
-@TicketFlow.API_HostAddress = http://localhost:5226
 
-GET {{TicketFlow.API_HostAddress}}/weatherforecast/
+@TicketFlow_API_HostAddress = http://localhost:5226
+
+### =========================
+### Weather
+### =========================
+
+GET {{TicketFlow_API_HostAddress}}/weatherforecast/
 Accept: application/json
 
-###
-POST {{TicketFlow.API_HostAddress}}/api/auth/register
+
+### =========================
+### AUTH
+### =========================
+
+### Register
+POST {{TicketFlow_API_HostAddress}}/api/auth/register
 Content-Type: application/json
 
 {
@@ -12,10 +22,103 @@ Content-Type: application/json
   "email": "anas@test.com",
   "password": "P@ssw0rd123"
 }
-###
-POST {{TicketFlow.API_HostAddress}}/api/auth/login
+
+
+### Login
+POST {{TicketFlow_API_HostAddress}}/api/auth/login
 Content-Type: application/json
+
 {
   "email": "anas@test.com",
   "password": "P@ssw0rd123"
 }
+
+
+### =========================
+### EVENTS
+### =========================
+
+### Get All Events
+GET {{TicketFlow_API_HostAddress}}/api/events
+Accept: application/json
+
+
+### Get Event By Id
+GET {{TicketFlow_API_HostAddress}}/api/events/1
+Accept: application/json
+
+
+### Create Event
+POST {{TicketFlow_API_HostAddress}}/api/events
+Content-Type: application/json
+
+{
+  "name": "Cairo Music Festival",
+  "description": "Music festival in Cairo",
+  "startDate": "2026-09-20T18:00:00Z",
+  "endDate": "2026-09-20T23:00:00Z"
+}
+
+
+### Update Event
+PUT {{TicketFlow_API_HostAddress}}/api/events/1
+Content-Type: application/json
+
+{
+  "name": "Cairo Music Festival Updated",
+  "description": "Updated music festival",
+  "startDate": "2026-09-20T18:00:00Z",
+  "endDate": "2026-09-20T23:00:00Z"
+}
+
+
+### Change Event Status
+### 1 = Draft
+### 2 = Published
+### 3 = Cancelled
+
+PATCH {{TicketFlow_API_HostAddress}}/api/events/1/status
+Content-Type: application/json
+
+{
+  "status": 2
+}
+
+
+### Cancel Event
+PATCH {{TicketFlow_API_HostAddress}}/api/events/1/status
+Content-Type: application/json
+
+{
+  "status": 3
+}
+
+
+### Delete Event
+DELETE {{TicketFlow_API_HostAddress}}/api/events/1
+Accept: application/json
+```
+
+**ترتيب الاختبار الأفضل:**
+
+```text
+1. Register
+   ↓
+2. Login
+   ↓
+3. Create Event
+   ↓
+4. Get All Events
+   ↓
+5. Get Event By Id
+   ↓
+6. Update Event
+   ↓
+7. Change Status → Published
+   ↓
+8. Change Status → Cancelled
+```
+
+بس خليك واخد بالك: لو `GET` عندك `[AllowAnonymous]`، هيشتغل بدون Token. أما `POST / PUT / PATCH / DELETE` ومع وجود `[Authorize]` على الـ Controller، هتحتاج تبعت الـ JWT في الـ request.
+
+بعد ما نختبر الـ Event بنجاح، نبدأ **TicketType** بنفس النظام.

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using TicketFlow.Common.Dtos.Auth;
+using TicketFlow.Common.ResultDto;
 
 namespace TicketFlow.BLL.Services.Interfaces
 {
